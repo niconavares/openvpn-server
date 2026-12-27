@@ -63,7 +63,8 @@ aislada fuera 198.51.100.1 198.51.100.2
 aislada casa 192.168.77.1 192.168.77.10
 aislada trabajo 192.168.88.1 192.168.88.10
 if command -v iptables >/dev/null; then iptables -P FORWARD ACCEPT; fi    # con Docker instalado, cierra el paso entre redes
-echo prueba-de-usar-y-tirar > "$T/clave"
+# Dos líneas iguales: si la entrada y la salida leen el mismo fichero, OpenSSL usa una para cada cosa
+printf '%s\n%s\n' prueba-de-usar-y-tirar prueba-de-usar-y-tirar > "$T/clave"
 export EASYRSA_PASSIN="file:$T/clave" EASYRSA_PASSOUT="file:$T/clave"
 { ./vpn.sh montar 192.168.77.0/24 && ./vpn.sh alta movil 198.51.100.1; } > "$T/montaje.log" 2>&1 || mal "no se ha podido montar"
 
