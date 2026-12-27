@@ -1,0 +1,14 @@
+# Hasta dónde llega quien entra por la VPN. vpn.sh cambia @RED@ por la red de casa.
+table ip vpn
+delete table ip vpn
+table ip vpn {
+    chain paso {
+        type filter hook forward priority filter; policy accept;
+        iifname "tun0" ip daddr != @RED@ drop
+        oifname "tun0" ct state != { established, related } drop
+    }
+    chain salida {
+        type nat hook postrouting priority srcnat; policy accept;
+        ip saddr 10.8.0.0/24 ip daddr @RED@ masquerade
+    }
+}
